@@ -20,7 +20,7 @@ class Application(Base):
     __tablename__ = "applications"
 
     id = Column(Integer, primary_key=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     company = Column(String(100), nullable=False)
     position = Column(String(100), nullable=False)
     status = Column(String(20), nullable=False, default="wishlist")
