@@ -86,6 +86,7 @@ async function handleSubmit() {
 h3 {
   font-size: 20px;
   margin-bottom: 24px;
+  overflow-wrap: break-word;
 }
 
 .card-form {

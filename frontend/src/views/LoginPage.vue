@@ -81,12 +81,14 @@ async function handleSubmit() {
 .login-title {
   font-size: 32px;
   margin-bottom: 4px;
+  overflow-wrap: break-word;
 }
 
 .login-subtitle {
   color: var(--text-secondary);
   font-size: 14px;
   margin-bottom: 32px;
+  overflow-wrap: break-word;
 }
 
 .login-form {
@@ -121,6 +123,7 @@ async function handleSubmit() {
 .error-msg {
   color: var(--danger);
   font-size: 13px;
+  overflow-wrap: break-word;
 }
 
 .form-actions {
@@ -139,5 +142,6 @@ async function handleSubmit() {
   text-align: center;
   font-size: 13px;
   color: var(--text-secondary);
+  overflow-wrap: break-word;
 }
 </style>

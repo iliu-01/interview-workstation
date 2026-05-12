@@ -72,11 +72,13 @@ async function handleDelete() {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 24px;
+  overflow-wrap: break-word;
 }
 
 .detail-header h3 {
   font-size: 22px;
   margin-bottom: 0;
+  overflow-wrap: break-word;
 }
 
 .status-badge {
@@ -96,6 +98,7 @@ async function handleDelete() {
 .detail-row {
   font-size: 14px;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .detail-row .label {

@@ -34,6 +34,7 @@ function handleLogout() {
 .logo {
   font-size: 22px;
   color: var(--accent);
+  overflow-wrap: break-word;
 }
 
 .header-right {
@@ -45,5 +46,7 @@ function handleLogout() {
 .user-name {
   font-size: 14px;
   color: var(--text-secondary);
+  overflow-wrap: break-word;
+  max-width: 160px;
 }
 </style>

@@ -73,6 +73,7 @@ function handleDrop() {
   font-family: var(--font-display);
   font-size: 14px;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .column-count {

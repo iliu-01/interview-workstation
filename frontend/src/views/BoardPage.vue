@@ -73,6 +73,7 @@ function onSaved() {
   text-align: center;
   padding: 48px;
   color: var(--text-muted);
+  overflow-wrap: break-word;
 }
 
 .error-msg {
@@ -83,5 +84,6 @@ function onSaved() {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  overflow-wrap: break-word;
 }
 </style>
