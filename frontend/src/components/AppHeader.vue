@@ -1,0 +1,49 @@
+<template>
+  <header class="app-header">
+    <h2 class="logo">工作台</h2>
+    <div class="header-right">
+      <span class="user-name">{{ authStore.user?.username }}</span>
+      <button class="btn" @click="handleLogout">退出</button>
+    </div>
+  </header>
+</template>
+
+<script setup>
+import { useRouter } from "vue-router";
+import { useAuthStore } from "../stores/auth";
+
+const router = useRouter();
+const authStore = useAuthStore();
+
+function handleLogout() {
+  authStore.logout();
+  router.push("/login");
+}
+</script>
+
+<style scoped>
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+</style>
