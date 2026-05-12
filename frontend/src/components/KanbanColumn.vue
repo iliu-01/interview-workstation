@@ -56,7 +56,9 @@ function handleDrop() {
 }
 
 .kanban-column.drag-over {
-  background: #ebe5db;
+  background: var(--bg-card-hover);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-glow);
 }
 
 .column-header {

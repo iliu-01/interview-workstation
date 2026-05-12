@@ -83,7 +83,7 @@ async function handleDelete() {
   padding: 4px 12px;
   border-radius: 12px;
   font-size: 12px;
-  color: #fff;
+  color: #f5efe6;
 }
 
 .detail-body {
