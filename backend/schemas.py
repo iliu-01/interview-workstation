@@ -17,6 +17,16 @@ class UserLogin(BaseModel):
 class UserOut(BaseModel):
     id: int
     username: str
+    role: str = "user"
+
+    model_config = {"from_attributes": True}
+
+
+class AdminUserOut(BaseModel):
+    id: int
+    username: str
+    role: str
+    created_at: str
 
     model_config = {"from_attributes": True}
 

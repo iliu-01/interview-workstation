@@ -14,7 +14,12 @@ def register(data: UserRegister, db: Session = Depends(get_db)):
     existing = db.query(User).filter(User.username == data.username).first()
     if existing:
         raise HTTPException(status_code=400, detail="Username already taken")
-    user = User(username=data.username, password=hash_password(data.password))
+    is_first_user = db.query(User).count() == 0
+    user = User(
+        username=data.username,
+        password=hash_password(data.password),
+        role="admin" if is_first_user else "user",
+    )
     db.add(user)
     db.commit()
     db.refresh(user)

@@ -11,6 +11,7 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(50), unique=True, nullable=False, index=True)
     password = Column(String(255), nullable=False)
+    role = Column(String(20), nullable=False, default="user")
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     applications = relationship("Application", back_populates="user", cascade="all, delete-orphan")

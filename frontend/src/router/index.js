@@ -12,6 +12,11 @@ const routes = [
     component: () => import("../views/BoardPage.vue"),
   },
   {
+    path: "/admin",
+    name: "Admin",
+    component: () => import("../views/AdminPage.vue"),
+  },
+  {
     path: "/:pathMatch(.*)*",
     redirect: "/board",
   },
