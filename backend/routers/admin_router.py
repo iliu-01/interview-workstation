@@ -17,7 +17,7 @@ def list_users(
     db: Session = Depends(get_db),
 ):
     users = db.query(User).order_by(User.created_at.desc()).all()
-    return [AdminUserOut.model_validate(u) for u in users]
+    return [_serialize_user(u) for u in users]
 
 
 @router.delete("/users/{user_id}")
@@ -34,3 +34,12 @@ def delete_user(
     db.delete(user)
     db.commit()
     return {"success": True}
+
+
+def _serialize_user(u: User) -> dict:
+    return {
+        "id": u.id,
+        "username": u.username,
+        "role": u.role,
+        "created_at": u.created_at.isoformat() if u.created_at else "",
+    }
