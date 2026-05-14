@@ -29,7 +29,7 @@
 待投递 → 已投递 → 面试中 → Offer
 ```
 
-只有两个页面：登录注册页 + 看板页。聚焦做深，不贪多。
+三个页面：登录注册页 + 看板页 + 后台管理页。首个注册用户自动成为管理员，可管理所有用户。
 
 ---
 
@@ -129,7 +129,8 @@ interview-workbench/
 │   └── routers/
 │       ├── __init__.py
 │       ├── auth_router.py       # POST /api/auth/register, /login
-│       └── app_router.py        # CRUD /api/applications
+│       ├── app_router.py        # CRUD /api/applications
+│       └── admin_router.py      # GET/DELETE /api/admin/users（仅管理员）
 │
 ├── frontend/                    # Vue 3 前端
 │   ├── index.html               # HTML 入口 + 字体引入
@@ -147,7 +148,8 @@ interview-workbench/
 │       │   └── global.css       # 全局设计系统（CSS 变量）
 │       ├── views/
 │       │   ├── LoginPage.vue    # 登录/注册页
-│       │   └── BoardPage.vue    # 看板主页
+│       │   ├── BoardPage.vue    # 看板主页
+│       │   └── AdminPage.vue    # 后台管理页（仅管理员）
 │       └── components/
 │           ├── AppHeader.vue    # 顶部导航栏
 │           ├── KanbanBoard.vue  # 看板容器 + 拖拽逻辑
@@ -208,13 +210,17 @@ App.vue
 ├── LoginPage.vue              路由 /login
 │   （表单内置于组件，无子组件）
 │
-└── BoardPage.vue              路由 /board
-    ├── AppHeader.vue           顶部栏（logo + 用户名 + 退出）
-    ├── KanbanBoard.vue         看板容器
-    │   └── KanbanColumn.vue ×4  状态列
-    │       └── KanbanCard.vue   投递卡片
-    ├── CardFormModal.vue       新建/编辑弹窗
-    └── CardDetailModal.vue     详情弹窗（含编辑和删除）
+├── BoardPage.vue              路由 /board
+│   ├── AppHeader.vue           顶部栏（logo + 看板/管理导航 + 用户名 + 退出）
+│   ├── KanbanBoard.vue         看板容器
+│   │   └── KanbanColumn.vue ×4  状态列
+│   │       └── KanbanCard.vue   投递卡片
+│   ├── CardFormModal.vue       新建/编辑弹窗
+│   └── CardDetailModal.vue     详情弹窗（含编辑和删除）
+│
+└── AdminPage.vue              路由 /admin
+    ├── AppHeader.vue           顶部栏
+    └── 用户表格 + 删除（仅管理员可见）
 ```
 
 ### 组件通信方式
@@ -263,9 +269,17 @@ App.vue
 | POST | `/api/applications` | 创建投递 | 是 |
 | PUT | `/api/applications/:id` | 更新投递 | 是 |
 | DELETE | `/api/applications/:id` | 删除投递 | 是 |
+| GET | `/api/admin/users` | 获取全部用户列表 | 是（需 admin） |
+| DELETE | `/api/admin/users/:id` | 删除指定用户 | 是（需 admin） |
 | GET | `/api/health` | 健康检查 | 否 |
 
 完整文档：启动后端后访问 **http://localhost:8000/docs**
+
+### 管理员机制
+
+**首位注册用户自动成为管理员**（`role = "admin"`）。后续注册的用户均为普通用户（`role = "user"`）。
+
+管理员在顶部导航栏会看到「管理」入口，可查看所有用户列表并删除用户（不能删除自己）。
 
 ### 投递对象字段
 
@@ -291,6 +305,7 @@ SQLite 单文件 `backend/workbench.db`，项目启动时自动创建。两张�
 | id | INTEGER PK | 自增 |
 | username | VARCHAR(50) UNIQUE | 用户名 |
 | password | VARCHAR(255) | bcrypt 哈希 |
+| role | VARCHAR(20) | admin / user，默认 user |
 | created_at | DATETIME | UTC |
 
 ### applications
