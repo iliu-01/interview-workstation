@@ -1,4 +1,6 @@
 """Admin routes: user management (admin only)."""
+from typing import List
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database import get_db
@@ -9,7 +11,7 @@ from auth import get_current_admin_user
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 
-@router.get("/users", response_model=list[AdminUserOut])
+@router.get("/users", response_model=List[AdminUserOut])
 def list_users(
     _admin: User = Depends(get_current_admin_user),
     db: Session = Depends(get_db),
